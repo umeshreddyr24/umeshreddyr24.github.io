@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Racharla Umesh Reddy — Robotics Software Engineer</title>
+<meta name="description" content="Robotics software engineer specializing in ROS 2 autonomous navigation, semantic perception, and hazard-aware planning for service robots.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Umesh Reddy — SHAN / TurtleBot3 Navigation Research">
+<meta property="og:description" content="Semantic Hazard-Aware Navigation for hospital service robots. ROS 2, YOLO-World, VLM reasoning, Nav2 MPPI.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b0e14%22/><circle cx=%2250%22 cy=%2250%22 r=%2230%22 fill=%22none%22 stroke=%22%2356e8d4%22 stroke-width=%226%22/><circle cx=%2250%22 cy=%2250%22 r=%228%22 fill=%22%23ff8a3d%22/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- scroll progress / route completion bar -->
+<div class="route-progress" aria-hidden="true"><div class="route-progress__fill" id="routeFill"></div></div>
+
+<!-- ambient grid canvas, sits behind everything -->
+<canvas id="gridCanvas" aria-hidden="true"></canvas>
+
+<!-- TurtleBot3 scroll companion — desktop side rail -->
+<div class="tb3-rail" id="tb3Rail" aria-hidden="true">
+  <div class="tb3-track"></div>
+  <div class="tb3-bot" id="tb3Bot">
+    <svg viewBox="0 0 100 100" width="46" height="46">
+      <ellipse cx="50" cy="90" rx="26" ry="5" fill="rgba(18,22,31,0.10)"/>
+      <g class="tb3-wheel tb3-wheel--l">
+        <circle cx="28" cy="79" r="10" fill="#12161f"/>
+        <circle cx="28" cy="79" r="3.5" fill="#5b6577"/>
+        <rect x="27" y="70" width="2" height="6" fill="#5b6577"/>
+      </g>
+      <g class="tb3-wheel tb3-wheel--r">
+        <circle cx="72" cy="79" r="10" fill="#12161f"/>
+        <circle cx="72" cy="79" r="3.5" fill="#5b6577"/>
+        <rect x="71" y="70" width="2" height="6" fill="#5b6577"/>
+      </g>
+      <rect x="18" y="44" width="64" height="34" rx="11" fill="#ffffff" stroke="#0d9488" stroke-width="3.5"/>
+      <circle cx="34" cy="61" r="3" fill="#0d9488" opacity="0.5"/>
+      <circle cx="50" cy="61" r="3" fill="#0d9488" opacity="0.5"/>
+      <circle cx="66" cy="61" r="3" fill="#0d9488" opacity="0.5"/>
+      <rect x="45" y="38" width="10" height="9" fill="#94a3b8"/>
+      <circle cx="50" cy="27" r="15" fill="#ffffff" stroke="#f97316" stroke-width="3.5"/>
+      <g class="tb3-lidar-sweep">
+        <line x1="50" y1="27" x2="50" y2="14" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <circle cx="50" cy="27" r="3" fill="#0d9488"/>
+    </svg>
+  </div>
+</div>
+
+<nav class="topnav" id="topnav">
+  <a href="#top" class="topnav__brand">
+    <span class="topnav__dot"></span> UR<span class="topnav__brand-sub">_24</span>
+  </a>
+  <button class="topnav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="topnav__links" id="navLinks">
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#shan">SHAN</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Systems</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="assets/resume/Umesh_Reddy_Resume.pdf" class="topnav__cta" target="_blank" rel="noopener">Résumé ↓</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__eyebrow mono">SYSTEM ONLINE · BENGALURU → NEW TAIPEI → DA NANG</p>
+      <p class="hero__kicker mono">ROBOTICS SOFTWARE · AUTONOMY · PERCEPTION</p>
+      <h1 class="hero__title">Racharla<br><span>Umesh Reddy</span></h1>
+      <p class="hero__role">Robotics Software Engineer</p>
+      <p class="hero__tagline">
+        From embedded prototypes to semantic autonomy — I build robotic systems that connect
+        <em>sensing, perception, reasoning, navigation, and real-world control.</em>
+      </p>
+
+      <div class="hero__actions">
+        <a href="#journey" class="btn btn--primary">Follow the journey <span class="btn__arrow">↓</span></a>
+        <a href="#shan" class="btn btn--ghost">Explore SHAN</a>
+        <a href="https://github.com/umeshreddyr24" target="_blank" rel="noopener" class="btn btn--ghost">GitHub ↗</a>
+      </div>
+
+      <div class="hero__telemetry mono" role="group" aria-label="research highlights">
+        <div class="telem"><span class="telem__val" data-count="99.7" data-suffix="%+">0</span><span class="telem__label">ROS 2 message availability</span></div>
+        <div class="telem"><span class="telem__val" data-count="100" data-suffix="%">0</span><span class="telem__label">VLM class agreement peak</span></div>
+        <div class="telem"><span class="telem__val" data-count="73" data-suffix="%">0</span><span class="telem__label">lower mean angular acceleration</span></div>
+        <div class="telem"><span class="telem__val" data-count="3" data-suffix="">0</span><span class="telem__label">VLM backends evaluated</span></div>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-label="TurtleBot3 and SHAN semantic navigation visual">
+      <div class="hero__visual-orbit hero__visual-orbit--one"></div>
+      <div class="hero__visual-orbit hero__visual-orbit--two"></div>
+      <div class="hero__photo">
+        <img
+          src="assets/img/shan.png"
+          alt="TurtleBot3 semantic autonomous navigation system"
+          loading="eager"
+        >
+      </div>
+
+      <div class="hero__stackline">
+        <span>ROS 2</span><span>YOLO-World</span><span>VLM</span><span>Nav2 MPPI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scrollcue mono" aria-hidden="true">
+    <span>scroll to navigate</span>
+    <div class="hero__scrollline"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ MISSION BRIEF ============ -->
+<section class="section brief" aria-label="professional summary">
+  <div class="section__inner brief__inner">
+    <p class="eyebrow mono">// mission brief</p>
+    <p class="brief__text">
+      Robotics engineer with Master's-level research in Electronic Engineering, specializing in
+      <strong>ROS&nbsp;2 autonomous navigation</strong>, <strong>computer vision</strong>, and <strong>embedded AI</strong>.
+      Designed and validated SHAN on a physical TurtleBot3 — integrating YOLO-World perception, VLM reasoning,
+      LiDAR/TF grounding, semantic costmaps, and Nav2 MPPI control. Comfortable across the full stack: Python,
+      C++, ROS 2, OpenCV, Linux, sensor integration, distributed robotic systems, and real-robot validation.
+    </p>
+  </div>
+</section>
+
+<!-- ============ JOURNEY / ROUTE ============ -->
+<section class="section journey" id="journey" aria-label="career and academic journey">
+  <div class="section__inner">
+    <p class="eyebrow mono">// route plan</p>
+    <h2 class="section__title">Undergrad to hospital-floor navigation</h2>
+    <p class="section__sub">Four waypoints, three countries, one thesis question: can a robot understand a room instead of just measuring it?</p>
+
+    <div class="route" id="route">
+      <div class="route__line" aria-hidden="true"><div class="route__line-fill" id="routeLineFill"></div></div>
+
+      <article class="waypoint" data-wp="1">
+        <div class="waypoint__node"><span class="waypoint__dot"></span></div>
+        <div class="waypoint__card">
+          <p class="waypoint__coord mono">WAYPOINT_01 · 12.9716° N, 77.5946° E</p>
+          <h3 class="waypoint__title">Presidency University, Bengaluru</h3>
+          <p class="waypoint__meta mono">B.Tech · Electronics &amp; Communication Engineering · Jul 2021 – Jul 2025</p>
+          <p class="waypoint__text">
+            This is where robotics became practical for me. I built an <strong>Arduino Uno automatic floor-cleaning robot</strong>
+            using sensors and motor-control logic, followed by a <strong>Raspberry Pi Zero automatic bartender</strong>
+            that connected software decisions to physical actuators and dispensing control.
+          </p>
+          <div class="origin-projects">
+            <div class="origin-project">
+              <span class="origin-project__icon">⌁</span>
+              <div><strong>Floor-Cleaning Robot</strong><small>Arduino · sensors · motor control</small></div>
+            </div>
+            <div class="origin-project">
+              <span class="origin-project__icon">↯</span>
+              <div><strong>Automatic Bartender</strong><small>Raspberry Pi Zero · actuators · automation</small></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="waypoint" data-wp="2">
+        <div class="waypoint__node"><span class="waypoint__dot"></span></div>
+        <div class="waypoint__card">
+          <p class="waypoint__coord mono">WAYPOINT_02 · 24.8391° N, 121.4328° E</p>
+          <h3 class="waypoint__title">Ming Chi University of Technology, Taiwan</h3>
+          <p class="waypoint__meta mono">M.S. Electronic Eng. (Fast-Track 3+2) · Sep 2024 – Jul 2026</p>
+          <p class="waypoint__text">
+            Crossed into graduate robotics research. Coursework and lab work in ROS&nbsp;2, embedded RISC-V,
+            and applied ML set up the toolchain that SHAN would later be built on.
+          </p>
+        </div>
+      </article>
+
+      <article class="waypoint" data-wp="3">
+        <div class="waypoint__node"><span class="waypoint__dot"></span></div>
+        <div class="waypoint__card">
+          <p class="waypoint__coord mono">WAYPOINT_03 · 16.0544° N, 108.2022° E</p>
+          <h3 class="waypoint__title">Global PBL, Da Nang, Vietnam</h3>
+          <p class="waypoint__meta mono">Cross-border Engineering Program · Taiwan – Japan – Vietnam · 2026</p>
+          <p class="waypoint__text">
+            Left the lab for the field. Built a real-time <strong>Edge AI incident-response system</strong> with
+            a cross-border team — Arduino sensors, Flask, OpenCV, and a live dashboard fusing gas, flame,
+            temperature, humidity, and water sensing into sub-second local alerts.
+          </p>
+          <a class="waypoint__link" href="https://github.com/umeshreddyr24/EDGE-AI-DRIVEN-INCIDENT-RESPONSE-SYSTEM-" target="_blank" rel="noopener">View repository →</a>
+        </div>
+      </article>
+
+      <article class="waypoint waypoint--final" data-wp="4">
+        <div class="waypoint__node waypoint__node--final"><span class="waypoint__dot"></span></div>
+        <div class="waypoint__card">
+          <p class="waypoint__coord mono">WAYPOINT_04 · 24.8391° N, 121.4328° E · DESTINATION</p>
+          <h3 class="waypoint__title">Back to MCUT — Thesis: SHAN</h3>
+          <p class="waypoint__meta mono">Semantic Hazard-Aware Navigation · Master's Thesis · 2024 – 2026</p>
+          <p class="waypoint__text">
+            Everything before this converges here: embedded systems + computer vision + real-world field
+            testing, fused into a semantic navigation layer validated on a physical TurtleBot3 in a
+            hospital-inspired environment.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED: SHAN ============ -->
+<section class="section shan" id="shan" aria-label="SHAN thesis project">
+  <div class="section__inner">
+    <p class="eyebrow mono">// featured research — master's thesis</p>
+    <h2 class="section__title">SHAN <span class="section__title-sub">Semantic Hazard-Aware Navigation</span></h2>
+    <p class="section__sub">
+      A ROS&nbsp;2 / Nav2 framework that turns visual context into planner-readable semantic cost —
+      so a hospital service robot reacts to <em>what</em> it sees, not only <em>where</em> geometry is occupied.
+    </p>
+
+    <div class="shan__hero-img reveal">
+      <img src="assets/img/shan_architecture.png" alt="SHAN system architecture: YOLO-World detection feeding VLM reasoning, semantic risk scoring, camera/LiDAR/TF grounding, semantic costmap, and Nav2 MPPI control" loading="lazy">
+      <p class="shan__caption mono">YOLO-World → VLM reasoning → semantic risk → camera/LiDAR/TF grounding → semantic costmap → MPPI</p>
+    </div>
+
+    <div class="shan__compare reveal">
+      <div class="compare-col">
+        <p class="compare-col__label mono">GEOMETRY-ONLY MPPI</p>
+        <ul class="compare-col__list">
+          <li>LiDAR / occupancy cost only</li>
+          <li>Obstacle presence, no meaning</li>
+          <li>No VLM reasoning</li>
+          <li>Standard local costmap</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-col--shan">
+        <p class="compare-col__label mono">SHAN</p>
+        <ul class="compare-col__list">
+          <li>Geometry + semantic hazard cost</li>
+          <li>Hazard class + severity + confidence + context</li>
+          <li>Gemma / Gemini / Mistral reasoning</li>
+          <li>Temporally-decaying Semantic Hazard Layer</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shan__stats reveal" role="group" aria-label="SHAN result metrics">
+      <div class="stat">
+        <span class="stat__val mono" data-count="93.4" data-suffix="–100%">0</span>
+        <span class="stat__label">Raw VLM class agreement</span>
+      </div>
+      <div class="stat">
+        <span class="stat__val mono" data-count="62" data-suffix="–79%">0</span>
+        <span class="stat__label">Semantic costmap active time</span>
+      </div>
+      <div class="stat">
+        <span class="stat__val mono" data-count="99.7" data-suffix="%+">0</span>
+        <span class="stat__label">ROS 2 message availability</span>
+      </div>
+      <div class="stat">
+        <span class="stat__val mono" data-count="67" data-suffix="–73%">0</span>
+        <span class="stat__label">Lower mean angular accel. vs. baseline</span>
+      </div>
+    </div>
+    <p class="shan__footnote mono">
+      Proof-of-concept validation: one full multi-hazard mission recorded per condition (baseline + 3 VLM backends).
+      Descriptive results — not a clinical or statistical safety claim.
+    </p>
+
+    <div class="shan__gallery reveal">
+      <figure class="gal-item gal-item--wide">
+        <img src="assets/img/baseline_vs_shan_rviz.png" alt="RViz2 side-by-side comparison of baseline MPPI trajectory versus SHAN semantic-aware trajectory" loading="lazy">
+        <figcaption class="mono">Baseline MPPI vs. SHAN — RViz2 trajectory comparison</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/rviz_dynamic_hazard.png" alt="Dynamic semantic hazard layer rendered live in RViz2" loading="lazy">
+        <figcaption class="mono">Dynamic semantic hazard layer, live in RViz2</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/yolo_world_detection.png" alt="YOLO-World open-vocabulary detection example on hospital-relevant objects" loading="lazy">
+        <figcaption class="mono">YOLO-World open-vocabulary detection</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/shan_dashboard.png" alt="SHAN live monitoring and VLM reasoning dashboard" loading="lazy">
+        <figcaption class="mono">SHAN / VLM monitoring dashboard</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/qos_qoe_dashboard.png" alt="ROS 2 QoS and QoE monitoring dashboard tracking message latency and availability" loading="lazy">
+        <figcaption class="mono">ROS 2 QoS / QoE monitor</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/vlm_reasoning_comparison.png" alt="Chart comparing Gemma, Gemini, and Mistral VLM backend reasoning performance" loading="lazy">
+        <figcaption class="mono">Gemma vs. Gemini vs. Mistral — backend comparison</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/semantic_costmap_validation.png" alt="Chart validating semantic costmap activation across recorded missions" loading="lazy">
+        <figcaption class="mono">Semantic costmap activation validation</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/end_to_end_delay.png" alt="Chart of end-to-end image-to-costmap response latency" loading="lazy">
+        <figcaption class="mono">End-to-end image → costmap latency</figcaption>
+      </figure>
+      <figure class="gal-item">
+        <img src="assets/img/command_smoothness.png" alt="Chart comparing command smoothness — mean absolute angular acceleration — across conditions" loading="lazy">
+        <figcaption class="mono">Command smoothness comparison</figcaption>
+      </figure>
+    </div>
+
+    <div class="shan__stack reveal">
+      <p class="eyebrow mono">// stack</p>
+      <div class="chips">
+        <span class="chip">ROS 2 Humble</span><span class="chip">Nav2 / MPPI</span><span class="chip">YOLO-World</span>
+        <span class="chip">Gemma 3</span><span class="chip">Gemini Flash</span><span class="chip">Mistral Large</span>
+        <span class="chip">OpenCV</span><span class="chip">TF2</span><span class="chip">LDS-01 LiDAR</span>
+        <span class="chip">TurtleBot3 Burger</span><span class="chip">RViz2</span><span class="chip">Python</span>
+      </div>
+    </div>
+
+    <div class="shan__cta reveal">
+      <a href="https://github.com/umeshreddyr24/SHAN-Semantic-Hazard-Aware-Navigation" target="_blank" rel="noopener" class="btn btn--primary">Full repository ↗</a>
+      <a href="https://github.com/umeshreddyr24/SHAN-Semantic-Hazard-Aware-Navigation/blob/main/docs/RESULTS.md" target="_blank" rel="noopener" class="btn btn--ghost">Results &amp; interpretation ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OTHER PROJECTS ============ -->
+<section class="section projects" id="projects" aria-label="other projects">
+  <div class="section__inner">
+    <p class="eyebrow mono">// project log</p>
+    <h2 class="section__title">Before SHAN, and alongside it</h2>
+    <p class="section__sub">Real hardware, simulation, dashboards, and research artefacts — project media below comes from my public GitHub repositories wherever available.</p>
+
+    <div class="project-grid">
+
+      <article class="pcard reveal">
+        <div class="pcard__img">
+          <img class="pcard__photo"
+          src="https://raw.githubusercontent.com/umeshreddyr24/EDGE-AI-DRIVEN-INCIDENT-RESPONSE-SYSTEM-/main/Project%20Demo/System%20Setup.jpg"
+          alt="Real Edge AI incident-response hardware setup from the gPBL project"
+          loading="lazy"
+          onerror="this.src='assets/img/edge_ai_placeholder.svg'">
+       <img class="pcard__photo pcard__photo--inset"
+          src="https://raw.githubusercontent.com/umeshreddyr24/EDGE-AI-DRIVEN-INCIDENT-RESPONSE-SYSTEM-/main/Project%20Demo/Website%20Demo.png"
+          alt="Real-time web dashboard from the Edge AI incident-response project"
+          loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__meta mono">gPBL · Vietnam / Taiwan / Japan · 2026</p>
+          <h3 class="pcard__title">Edge AI-Driven Incident Response System</h3>
+          <p class="pcard__text">Real-time hazard monitoring hub fusing gas, flame, temperature, humidity, and water sensors with an OpenCV live-video dashboard. Sub-second local alerting, zero cloud dependency, automatic timestamped evidence capture.</p>
+          <div class="chips chips--sm">
+            <span class="chip">Arduino</span><span class="chip">Python/Flask</span><span class="chip">OpenCV</span><span class="chip">IoT</span>
+          </div>
+          <a href="https://github.com/umeshreddyr24/EDGE-AI-DRIVEN-INCIDENT-RESPONSE-SYSTEM-" target="_blank" rel="noopener" class="pcard__link">Repository →</a>
+        </div>
+      </article>
+
+      <article class="pcard reveal">
+        <div class="pcard__img">
+          <img class="pcard__photo"
+          src="https://raw.githubusercontent.com/umeshreddyr24/ROS2-workshop-NTUST/main/%E8%9E%A2%E5%B9%95%E5%BF%AB%E7%85%A7%202026-06-18%2011-39-46.png"
+          alt="ROS 2 3-DOF manipulator simulation and MoveIt workflow from the NTUST workshop repository"
+          loading="lazy"
+          onerror="this.src='assets/img/ros2_manipulator_placeholder.svg'">
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__meta mono">Robotics Control with ROS Workshop · NTUST · Jun 2026</p>
+          <h3 class="pcard__title">ROS 2 3-DOF Robotic Manipulator</h3>
+          <p class="pcard__text">Full ROS 2 workflow for a 3-DOF manipulator — robot-description packages, kinematic simulation, Gazebo spawning, and MoveIt-driven motion generation with configured launch workflows.</p>
+          <div class="chips chips--sm">
+            <span class="chip">ROS 2</span><span class="chip">Gazebo</span><span class="chip">MoveIt</span>
+          </div>
+          <a href="https://github.com/umeshreddyr24/ROS2-workshop-NTUST" target="_blank" rel="noopener" class="pcard__link">Repository →</a>
+        </div>
+      </article>
+
+      <article class="pcard reveal">
+        <div class="pcard__img">
+          <img class="pcard__photo"
+          src="https://raw.githubusercontent.com/umeshreddyr24/ElderlyFallDetectionSystem/main/Elderly-Fall-Detection/Project%20Demo/MPU6050%20and%20OLED%20connected%20to%20ESP32%20C3%20via%20I2C.jpg"
+          alt="ESP32-C3, MPU6050 and OLED hardware used in the elderly fall-detection system"
+          loading="lazy"
+          onerror="this.src='assets/img/fall_detection_placeholder.svg'">
+       <img class="pcard__photo pcard__photo--inset"
+          src="https://raw.githubusercontent.com/umeshreddyr24/ElderlyFallDetectionSystem/main/Elderly-Fall-Detection/Project%20Demo/Results%20and%20Confusion%20Matrix.png"
+          alt="Fall-detection model results and confusion matrix from the project repository"
+          loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__meta mono">ICA6NT 2025</p>
+          <h3 class="pcard__title">Smart Elderly Fall Detection System</h3>
+          <p class="pcard__text">Cost-effective embedded fall-detection and monitoring system on ESP32 with Edge Impulse ML models, FreeRTOS, and Wi-Fi FTM/CSI. Presented at the 5th Intl. Conference on AI, 6G Communications &amp; Network Technologies.</p>
+          <div class="chips chips--sm">
+            <span class="chip">ESP32</span><span class="chip">Edge Impulse</span><span class="chip">FreeRTOS</span><span class="chip">Wi-Fi CSI</span>
+          </div>
+          <a href="https://github.com/umeshreddyr24/ElderlyFallDetectionSystem" target="_blank" rel="noopener" class="pcard__link">Repository →</a>
+        </div>
+      </article>
+
+      <article class="pcard reveal">
+        <div class="pcard__img">
+          <img src="assets/img/riscv_placeholder.svg" alt="RISC-V embedded systems course material illustration" loading="lazy">
+       <div class="pcard__media-badge mono">11 COURSE MODULES · ESP32-C3 + QEMU</div>
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__meta mono">Academic Course Development · MCUT</p>
+          <h3 class="pcard__title">RISC-V Embedded Systems Course Material</h3>
+          <p class="pcard__text">Instructional material for RISC-V assembly programming on ESP32-C3 and QEMU — ISA fundamentals, registers, memory operations, program flow, and hands-on embedded/Linux exercises for teaching.</p>
+          <div class="chips chips--sm">
+            <span class="chip">RISC-V</span><span class="chip">ESP32-C3</span><span class="chip">QEMU</span>
+          </div>
+          <a href="https://github.com/umeshreddyr24/RISC-V-ESP32C3-QEMU-Course-Material" target="_blank" rel="noopener" class="pcard__link">Repository →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS / SYSTEMS ============ -->
+<section class="section skills" id="skills" aria-label="technical skills">
+  <div class="section__inner">
+    <p class="eyebrow mono">// onboard systems</p>
+    <h2 class="section__title">Skills, by subsystem</h2>
+
+    <div class="skill-grid">
+      <div class="skill-module reveal">
+        <p class="skill-module__title mono">01 · ROBOTICS &amp; AUTONOMY</p>
+        <ul class="skill-module__list">
+          <li>ROS 2 Humble</li><li>Nav2</li><li>MPPI</li><li>SLAM</li><li>TF2</li><li>DDS / QoS</li><li>RViz2</li><li>Gazebo</li><li>MoveIt</li>
+        </ul>
+      </div>
+      <div class="skill-module reveal">
+        <p class="skill-module__title mono">02 · VISION &amp; AI</p>
+        <ul class="skill-module__list">
+          <li>OpenCV</li><li>YOLO-World</li><li>Object Detection</li><li>Open-Vocabulary Detection</li><li>VLM Integration</li><li>Edge Impulse</li>
+        </ul>
+      </div>
+      <div class="skill-module reveal">
+        <p class="skill-module__title mono">03 · EMBEDDED &amp; HARDWARE</p>
+        <ul class="skill-module__list">
+          <li>ESP32 / ESP32-C3</li><li>STM32</li><li>Raspberry Pi</li><li>Arduino</li><li>FreeRTOS</li><li>RISC-V ISA &amp; ASM</li><li>LiDAR</li><li>RGB Camera</li><li>Wi-Fi FTM/CSI</li><li>PCB Assembly</li>
+        </ul>
+      </div>
+      <div class="skill-module reveal">
+        <p class="skill-module__title mono">04 · LANGUAGES &amp; TOOLS</p>
+        <ul class="skill-module__list">
+          <li>Python</li><li>C++</li><li>Bash</li><li>Git / GitHub</li><li>MATLAB</li><li>ESP-IDF</li><li>Ubuntu 22.04</li><li>VS Code</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="awards reveal">
+      <p class="eyebrow mono">// awards &amp; certifications</p>
+      <ul class="awards__list">
+        <li><span class="awards__mark">★</span> Best Paper Award — ICA6NT 2025 (5th Intl. Conf. on AI, 6G Communications &amp; Network Technologies)</li>
+        <li><span class="awards__mark">★</span> Robotics Control with ROS — Centre for Intelligent Robotics, NTUST (2026)</li>
+        <li><span class="awards__mark">★</span> Global Project-Based Learning (gPBL) — International Engineering Program (2026)</li>
+        <li><span class="awards__mark">★</span> PCB Design Workshop</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<footer class="section contact" id="contact" aria-label="contact">
+  <div class="section__inner">
+    <p class="eyebrow mono">// end of route</p>
+    <h2 class="contact__title">Let’s build robots that understand more than geometry.</h2>
+    <p class="contact__sub">Robotics software · autonomous systems · perception · navigation · embedded AI</p>
+
+    <div class="contact__grid">
+      <a href="mailto:umeshreddyr24@gmail.com" class="contact__item">
+        <span class="contact__label mono">EMAIL</span>
+        <span class="contact__value">umeshreddyr24@gmail.com</span>
+      </a>
+      <a href="https://github.com/umeshreddyr24" target="_blank" rel="noopener" class="contact__item">
+        <span class="contact__label mono">GITHUB</span>
+        <span class="contact__value">github.com/umeshreddyr24</span>
+      </a>
+      <a href="https://www.linkedin.com/in/racharla-umesh-reddy-935871236/" target="_blank" rel="noopener" class="contact__item">
+        <span class="contact__label mono">LINKEDIN</span>
+        <span class="contact__value">racharla-umesh-reddy</span>
+      </a>
+      <a href="assets/resume/Umesh_Reddy_Resume.pdf" target="_blank" rel="noopener" class="contact__item">
+        <span class="contact__label mono">RÉSUMÉ</span>
+        <span class="contact__value">Download PDF ↓</span>
+      </a>
+    </div>
+
+    <p class="contact__location mono"> · International research experience in Taiwan &amp; 2 weeks Workshop experience in Vietnam</p>
+
+    <div class="contact__footer">
+      <p class="mono">© 2026 Racharla Umesh Reddy · Built with HTML, CSS &amp; a little bit of MPPI-grade attention to detail.</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<!-- TurtleBot3 scroll companion — mobile floating badge -->
+<div class="tb3-badge" id="tb3Badge" aria-hidden="true">
+  <svg viewBox="0 0 100 100" width="30" height="30">
+    <circle cx="50" cy="27" r="15" fill="none" stroke="#f97316" stroke-width="3.5"/>
+    <g class="tb3-lidar-sweep">
+      <line x1="50" y1="27" x2="50" y2="14" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="50" cy="27" r="3" fill="#0d9488"/>
+    <rect x="18" y="44" width="64" height="34" rx="11" fill="none" stroke="#0d9488" stroke-width="3.5"/>
+    <g class="tb3-wheel tb3-wheel--l"><circle cx="28" cy="79" r="9" fill="#12161f"/></g>
+    <g class="tb3-wheel tb3-wheel--r"><circle cx="72" cy="79" r="9" fill="#12161f"/></g>
+  </svg>
+  <svg class="tb3-badge__ring" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#e3e7ee" stroke-width="6"/>
+    <circle id="tb3BadgeProgress" cx="50" cy="50" r="46" fill="none" stroke="#0d9488" stroke-width="6" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/>
+  </svg>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#0d1119"/>
+  <g stroke="#1c2534" stroke-width="1">
+    <path d="M0 50h600M0 100h600M0 150h600M0 200h600M0 250h600M0 300h600M0 350h600"/>
+    <path d="M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400M400 0v400M450 0v400M500 0v400M550 0v400"/>
+  </g>
+  <g stroke="#56e8d4" stroke-width="10" fill="none" stroke-linecap="round">
+    <line x1="200" y1="340" x2="200" y2="240"/>
+    <line x1="200" y1="240" x2="330" y2="180"/>
+    <line x1="330" y1="180" x2="400" y2="260"/>
+  </g>
+  <g fill="#ff8a3d">
+    <circle cx="200" cy="240" r="10"/>
+    <circle cx="330" cy="180" r="10"/>
+    <circle cx="400" cy="260" r="8"/>
+  </g>
+  <rect x="160" y="340" width="80" height="18" rx="3" fill="#141a26" stroke="#2a3446"/>
+  <text x="300" y="370" text-anchor="middle" fill="#5b6577" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1">3-DOF MANIPULATOR · GAZEBO + MOVEIT</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#0d1119"/>
+  <g stroke="#1c2534" stroke-width="1">
+    <path d="M0 50h600M0 100h600M0 150h600M0 200h600M0 250h600M0 300h600M0 350h600"/>
+    <path d="M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400M400 0v400M450 0v400M500 0v400M550 0v400"/>
+  </g>
+  <circle cx="300" cy="200" r="70" fill="none" stroke="#56e8d4" stroke-width="2" opacity="0.5"/>
+  <circle cx="300" cy="200" r="42" fill="none" stroke="#ff8a3d" stroke-width="2"/>
+  <g fill="#ff8a3d">
+    <circle cx="300" cy="200" r="6"/>
+  </g>
+  <g stroke="#56e8d4" stroke-width="1.5" fill="none">
+    <line x1="300" y1="200" x2="150" y2="90" />
+    <line x1="300" y1="200" x2="470" y2="100" />
+    <line x1="300" y1="200" x2="140" y2="310" />
+    <line x1="300" y1="200" x2="460" y2="320" />
+  </g>
+  <g fill="#e7ecf3" font-family="JetBrains Mono, monospace" font-size="13">
+    <rect x="110" y="70" width="90" height="34" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="155" y="91" text-anchor="middle" fill="#a9b4c4">GAS</text>
+    <rect x="430" y="80" width="90" height="34" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="475" y="101" text-anchor="middle" fill="#a9b4c4">FLAME</text>
+    <rect x="95" y="292" width="90" height="34" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="140" y="313" text-anchor="middle" fill="#a9b4c4">WATER</text>
+    <rect x="420" y="302" width="100" height="34" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="470" y="323" text-anchor="middle" fill="#a9b4c4">DHT11</text>
+  </g>
+  <text x="300" y="360" text-anchor="middle" fill="#5b6577" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1">EDGE INCIDENT-RESPONSE HUB</text>
+</svg>

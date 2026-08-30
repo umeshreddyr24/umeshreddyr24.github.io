@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#0d1119"/>
+  <g stroke="#1c2534" stroke-width="1">
+    <path d="M0 50h600M0 100h600M0 150h600M0 200h600M0 250h600M0 300h600M0 350h600"/>
+    <path d="M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400M400 0v400M450 0v400M500 0v400M550 0v400"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" fill="#56e8d4" font-size="15" opacity="0.9">
+    <text x="150" y="120">0x00 lui   a0, 0x2</text>
+    <text x="150" y="150">0x04 addi  a0, a0, 4</text>
+    <text x="150" y="180">0x08 sw    a0, 0(sp)</text>
+    <text x="150" y="210">0x0c beq   a0, zero, 0x20</text>
+    <text x="150" y="240">0x10 jal   ra, subr</text>
+    <text x="150" y="270">0x14 ecall</text>
+  </g>
+  <rect x="120" y="90" width="360" height="200" rx="6" fill="none" stroke="#ff8a3d" stroke-width="1.5" opacity="0.6"/>
+  <text x="300" y="360" text-anchor="middle" fill="#5b6577" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1">RISC-V · ESP32-C3 · QEMU</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#0d1119"/>
+  <g stroke="#1c2534" stroke-width="1">
+    <path d="M0 50h600M0 100h600M0 150h600M0 200h600M0 250h600M0 300h600M0 350h600"/>
+    <path d="M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400M400 0v400M450 0v400M500 0v400M550 0v400"/>
+  </g>
+  <g transform="translate(300,205)">
+    <circle r="4" fill="#56e8d4"/>
+    <path d="M-90 60 Q -20 -20 0 -40 Q 20 -20 90 60" fill="none" stroke="#56e8d4" stroke-width="2" opacity="0.6" stroke-dasharray="4 6"/>
+    <g fill="#ff8a3d">
+      <circle cx="0" cy="-52" r="10"/>
+      <rect x="-6" y="-40" width="12" height="26" rx="4"/>
+      <line x1="-6" y1="-30" x2="-22" y2="-12" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
+      <line x1="6" y1="-30" x2="22" y2="-12" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-4" y1="-14" x2="-14" y2="10" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
+      <line x1="4" y1="-14" x2="14" y2="10" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="#e7ecf3" font-family="JetBrains Mono, monospace" font-size="13">
+    <rect x="60" y="60" width="130" height="30" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="125" y="80" text-anchor="middle" fill="#a9b4c4">ESP32 + IMU</text>
+    <rect x="410" y="60" width="130" height="30" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="475" y="80" text-anchor="middle" fill="#a9b4c4">EDGE IMPULSE</text>
+    <rect x="60" y="310" width="150" height="30" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="135" y="330" text-anchor="middle" fill="#a9b4c4">Wi-Fi FTM / CSI</text>
+    <rect x="400" y="310" width="140" height="30" rx="4" fill="#141a26" stroke="#2a3446"/>
+    <text x="470" y="330" text-anchor="middle" fill="#a9b4c4">FreeRTOS</text>
+  </g>
+  <text x="300" y="370" text-anchor="middle" fill="#5b6577" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1">FALL-DETECTION &amp; MONITORING</text>
+</svg>
